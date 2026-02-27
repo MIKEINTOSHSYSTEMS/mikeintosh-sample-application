@@ -1,0 +1,31 @@
+package com.mikeintosh.sample;
+
+import com.mikeintosh.sample.config.AsyncSyncConfiguration;
+import com.mikeintosh.sample.config.DatabaseTestcontainer;
+import com.mikeintosh.sample.config.ElasticsearchTestConfiguration;
+import com.mikeintosh.sample.config.ElasticsearchTestContainer;
+import com.mikeintosh.sample.config.JacksonConfiguration;
+import com.mikeintosh.sample.config.KafkaTestContainer;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.testcontainers.context.ImportTestcontainers;
+
+/**
+ * Base composite annotation for integration tests.
+ */
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+@SpringBootTest(
+    classes = {
+        MikeintoshSampleApplicationApp.class,
+        JacksonConfiguration.class,
+        AsyncSyncConfiguration.class,
+        com.mikeintosh.sample.config.JacksonHibernateConfiguration.class,
+        ElasticsearchTestConfiguration.class,
+    }
+)
+@ImportTestcontainers({ { DatabaseTestcontainer.class, ElasticsearchTestContainer.class }, KafkaTestContainer.class })
+public @interface IntegrationTest {}
